@@ -107,9 +107,10 @@ footer .fz{font-family:'Noto Serif SC',serif;color:var(--plum);font-size:15px;ma
 @media print{.rail,.study,.song-video{display:none;}body{background:#fff;color:#000;}.shead{box-shadow:none;}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none!important;}}
 .back-home{position:fixed;right:18px;bottom:18px;z-index:40;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:var(--shadow);color:var(--plum);font-size:12px;font-weight:700;text-decoration:none}.back-home:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.to-index{position:fixed;right:18px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:41;display:flex;align-items:center;gap:5px;min-height:44px;padding:0 15px;border:0;border-radius:999px;background:var(--plum);color:var(--surface);box-shadow:var(--shadow);font:inherit;font-size:13px;font-weight:700;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}.to-index.show{opacity:1;transform:none;pointer-events:auto}.to-index:focus-visible{outline:2px solid var(--plum);outline-offset:3px}@media print{.to-index{display:none}}
 </style>
 </head>
-<body><a class="back-home" href="index.html">← 무대 아카이브</a>
+<body><a class="back-home" href="index.html">← 무대 아카이브</a><button class="to-index" id="toIndex" type="button" aria-label="전체 곡 목록으로 올라가기">↑ 곡 목록</button>
 <div class="rail"><div class="rail-in"><a class="archive-link" href="index.html" aria-label="라운희 무대 아카이브로 돌아가기">← 공연 아카이브</a><a class="rchip" href="#xingxing-zhihuo"><b>星星之火</b><span>작은 불씨</span></a><a class="rchip" href="#xinshang-xuan"><b>心上悬</b><span>마음에 걸린 달</span></a><a class="rchip" href="#yaoburan-yiwannian"><b>要不然我们就这样一万年</b><span>차라리 우리 이대로 만 년을</span></a><a class="rchip" href="#yiwang"><b>一往</b><span>오직 앞으로</span></a><a class="rchip" href="#lilong-yin"><b>骊龙吟</b><span>검은 용의 노래</span></a><a class="rchip" href="#dengfeng-ting"><b>等风停</b><span>바람이 멎기를 기다리며</span></a><a class="rchip" href="#buran"><b>不染</b><span>물들지 않다</span></a></div></div>
 <div class="wrap">
 <header class="hero"><div class="eyebrow">罗云熙 · LYRICS BOOK</div><h1>라운희 가사집</h1><div class="lead">가사로 배우는 중국어 — 원문 · 병음 · 한글 발음 · 해석 · 핵심 단어</div><div class="sub">전 17곡 · 원문 · 병음 · 한글 발음 · 해석과 주요 표현을 가사 순서대로 정리했어요. 아래 토글로 가려 스스로 복습할 수 있어요.</div><div class="study"><span class="lab">복습 토글</span><button class="tg" id="tg-pron" aria-pressed="true">병음·발음</button><button class="tg" id="tg-kr" aria-pressed="true">해석</button><button class="tg" id="tg-chip" aria-pressed="true">핵심 단어</button></div></header>
@@ -174,5 +175,9 @@ var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInte
 links.forEach(function(a){var on=a.getAttribute('href')===id;a.style.borderColor=on?'var(--plum)':'var(--line)';a.style.color=on?'var(--plum)':'var(--muted)';});}});},{rootMargin:'-40% 0px -55% 0px'});
 links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)obs.observe(s);});})();
 </script>
+<script>(function(){var b=document.getElementById('toIndex'),t=document.querySelector('.song-index-wrap');if(!b||!t)return;
+function upd(){b.classList.toggle('show',t.getBoundingClientRect().bottom<0);}
+window.addEventListener('scroll',upd,{passive:true});upd();
+b.addEventListener('click',function(){var y=t.getBoundingClientRect().top+window.pageYOffset-12;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});var f=t.querySelector('a');if(f)setTimeout(function(){f.focus({preventScroll:true});},400);});})();</script>
 </body>
 </html>
